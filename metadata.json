@@ -1,0 +1,6 @@
+{
+  "name": "EduConnect",
+  "description": "College Learning Management System for study materials, assignments, MCQ quizzes, and academic administration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
