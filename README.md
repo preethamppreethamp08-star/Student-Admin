@@ -63,12 +63,29 @@ npm run dev:local
 
 ---
 
-## Deploying Frontend to GitHub Pages
-This repository includes `.github/workflows/deploy.yml` configured with Vite `base: "/Student-Admin/"` for `https://preethamppreethamp08-star.github.io/Student-Admin/`:
+## Deploying Frontend (GitHub Pages) & Backend (Java + MySQL)
+This repository includes `.github/workflows/deploy.yml` configured with Vite `base: "/Student-Admin/"` for `https://preethamppreethamp08-star.github.io/Student-Admin/`.
 
-1. Push the repository to GitHub (`main` branch).
-2. In GitHub **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions** (do not deploy raw branch files from `/`, because browsers cannot load raw `.tsx` source).
-3. GitHub Pages only hosts static frontend assets (`dist/`). Host the **Java Spring Boot REST API**, **MySQL 8 database**, and **local/persistent file upload directory** on a Java-capable server (e.g., Railway, Render, AWS EC2, or Azure App Service).
-4. Set GitHub repository variable **`VITE_API_BASE_URL`** (under **Settings → Secrets and variables → Actions → Variables**) to your hosted Spring Boot URL (e.g. `https://your-educonnect-api.example.com/api`), and ensure `EDUCONNECT_CORS_ORIGINS` on the backend includes `https://preethamppreethamp08-star.github.io`.
+### 1. Deploy the MySQL 8 Database
+1. Provision a hosted MySQL 8 instance (e.g., Railway MySQL, Aiven, AWS RDS, or DigitalOcean Managed MySQL).
+2. Run `backend/database/schema.sql` against your production MySQL database (or let Hibernate `ddl-auto=update` create tables automatically in `educonnect_db`).
+
+### 2. Deploy the Java Spring Boot Backend (`backend/`)
+Deploy the `backend/` folder to any Java/Docker host (e.g., Render Web Service using `backend/Dockerfile`, Railway, AWS EC2, or Azure App Service) and configure these environment variables on the backend host:
+- `MYSQL_URL`: `jdbc:mysql://<HOST>:<PORT>/educonnect_db?useSSL=true&serverTimezone=UTC`
+- `MYSQL_USER`: `<DB_USER>`
+- `MYSQL_PASSWORD`: `<DB_PASSWORD>`
+- `EDUCONNECT_JWT_SECRET`: random 32+ character signing secret
+- `EDUCONNECT_UPLOAD_DIR`: persistent disk directory (e.g. `/app/uploads`)
+- `EDUCONNECT_CORS_ORIGINS`: `https://preethamppreethamp08-star.github.io`
+
+### 3. Configure `VITE_API_BASE_URL` in GitHub Actions
+1. In GitHub **Student-Admin** repository, open **Settings → Secrets and variables → Actions → Variables** tab.
+2. Click **New repository variable**:
+   - **Name**: `VITE_API_BASE_URL`
+   - **Value**: `https://<your-hosted-backend-domain>/api` (no trailing slash)
+3. Ensure **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions**.
+4. Re-run the **Deploy EduConnect Frontend to GitHub Pages** workflow (or push to `main`). Production builds bundle `VITE_API_BASE_URL` without falling back to `localhost:8080`.
+
 
 

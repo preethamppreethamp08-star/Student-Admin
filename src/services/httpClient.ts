@@ -6,9 +6,16 @@ export function getStoredToken(): string | null {
   return tokenStore.getToken();
 }
 
+function buildMissingApiUrlError(): ApiError {
+  return new ApiError(
+    'Backend API URL (VITE_API_BASE_URL) is not configured for this production deployment. Set VITE_API_BASE_URL in GitHub Actions Variables to your hosted Java Spring Boot API URL and redeploy.',
+    503
+  );
+}
+
 function buildConnectionError(): ApiError {
   return new ApiError(
-    `Cannot connect to the EduConnect Java Spring Boot server (${API_BASE_URL}). Verify that the Spring Boot backend and MySQL 8 database are running.`,
+    `Cannot connect to the EduConnect Java Spring Boot server (${API_BASE_URL}). Verify that the Spring Boot backend, CORS origin, and MySQL database are running.`,
     503
   );
 }
@@ -17,6 +24,10 @@ export async function apiRequest<T>(
   path: string,
   options: RequestInit = {}
 ): Promise<T> {
+  if (!API_BASE_URL) {
+    throw buildMissingApiUrlError();
+  }
+
   const token = getStoredToken();
   const headers = new Headers(options.headers || {});
 
@@ -59,6 +70,10 @@ export async function apiRequest<T>(
 export async function apiDownloadBlob(
   path: string
 ): Promise<{ blob: Blob; fileName: string }> {
+  if (!API_BASE_URL) {
+    throw buildMissingApiUrlError();
+  }
+
   const token = getStoredToken();
   const headers = new Headers();
   if (token) {

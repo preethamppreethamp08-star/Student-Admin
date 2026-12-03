@@ -4,9 +4,14 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({ command }) => {
   return {
     base: '/Student-Admin/',
+    define: {
+      'import.meta.env.VITE_DEV_API_FALLBACK': JSON.stringify(
+        command === 'serve' ? 'http://localhost:8080/api' : ''
+      ),
+    },
     plugins: [
       react(),
       tailwindcss(),
