@@ -58,6 +58,17 @@ npm run dev:local
 ---
 
 ## Admin & Student Registration
-1. **Admin Registration**: Open `http://localhost:5173`, click **Admin Login**, and select **Register as Admin**. Fill in Full Name, Admin Email, Employee / Admin ID, Department, Password, and Confirm Password. Spring Boot hashes the password with BCrypt, enforces the `ADMIN` role on the server, prevents duplicate emails or Admin IDs, saves the account in MySQL, and redirects back to **Admin Login**.
+1. **Admin Registration**: Open `http://localhost:5173/Student-Admin/`, click **Admin Login**, and select **Register as Admin**. Fill in Full Name, Admin Email, Employee / Admin ID, Department, Password, and Confirm Password. Spring Boot hashes the password with BCrypt, enforces the `ADMIN` role on the server, prevents duplicate emails or Admin IDs, saves the account in MySQL, and redirects back to **Admin Login**.
 2. **Student Registration**: Students register through the **Student Registration** page, which always assigns the `STUDENT` role server-side and prevents duplicate email or roll number registrations.
+
+---
+
+## Deploying Frontend to GitHub Pages
+This repository includes `.github/workflows/deploy.yml` configured with Vite `base: "/Student-Admin/"` for `https://preethamppreethamp08-star.github.io/Student-Admin/`:
+
+1. Push the repository to GitHub (`main` branch).
+2. In GitHub **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions** (do not deploy raw branch files from `/`, because browsers cannot load raw `.tsx` source).
+3. GitHub Pages only hosts static frontend assets (`dist/`). Host the **Java Spring Boot REST API**, **MySQL 8 database**, and **local/persistent file upload directory** on a Java-capable server (e.g., Railway, Render, AWS EC2, or Azure App Service).
+4. Set GitHub repository variable **`VITE_API_BASE_URL`** (under **Settings → Secrets and variables → Actions → Variables**) to your hosted Spring Boot URL (e.g. `https://your-educonnect-api.example.com/api`), and ensure `EDUCONNECT_CORS_ORIGINS` on the backend includes `https://preethamppreethamp08-star.github.io`.
+
 

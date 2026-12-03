@@ -9,6 +9,7 @@ import {
   Users,
 } from 'lucide-react';
 import { BrandMark } from '../common/BrandMark';
+import campusHeroImage from '../../assets/images/educonnect_campus_hero_1796222249799.jpg';
 
 interface LandingPageProps {
   onOpenStudentLogin: () => void;
@@ -16,7 +17,7 @@ interface LandingPageProps {
   onOpenRegister: () => void;
 }
 
-const HERO_IMAGE_PATH = '/src/assets/images/educonnect_campus_hero_1796222249799.jpg';
+const HERO_IMAGE_PATH = campusHeroImage;
 
 export const LandingPage: React.FC<LandingPageProps> = ({
   onOpenStudentLogin,
